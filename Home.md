@@ -1,6 +1,6 @@
 Code Review Giphy
 
-[Arbitrary Link Text](Review WebService.swift)
+[WebService](https://github.com/kerrjo/namegame_ios/wiki/Review-WebService.swift)
 # WebService.swift
 
 Is good that there is repeated use of a single sessionManager
@@ -142,7 +142,6 @@ To This
 `let dataTask = self.sessionManager.dataTask(with: request) { (data, response, error) -> Void in`
 
 `}`
-
 
 
 
