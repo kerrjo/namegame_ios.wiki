@@ -11,7 +11,7 @@ Overall, the app is partitioned and files are separated well.
 
 Throughout, I would suggest using more triple slash comments on declarations. These go a long way for developers accessing those items.
 
-Here are some other Items whereby I have not yet created another page for the items
+Here are some other Items whereby I have not yet created another page for the review
 
 # GifDetailViewController
 
