@@ -13,7 +13,7 @@ Throughout, I would suggest using more triple slash comments on declarations. Th
 
 Here are some other Items whereby I have not yet created another page for the review
 
-# GifDetailViewController
+**GifDetailViewController**
 
 Line 42 inline the function `setTrendingingLabel`
 
