@@ -1,11 +1,10 @@
 # WebService.swift
 
-Is good that there is repeated use of a single sessionManager
+It is good that there is repeated use of a single sessionManager
 
 Also, the delegate declaration looks good:
 
 `weak var networkErrorDelegate: NetworkErrorDelegate?`
-
 
 Otherwise, here are some suggestions for modification
 
@@ -80,20 +79,19 @@ So the logic would then report the appropriate error
 
     guard let data = data, let error == nil 
     else {
-     if let error = error {
-	self.networkErrorDelegate?.errorOccured(.errorInResponse(error as NSError))
-     } else {
+      if let error = error {
+        self.networkErrorDelegate?.errorOccured(.errorInResponse(error as NSError))
+      } else {
         self.networkErrorDelegate?.errorOccured(.missingData)
-     }
+      }
     } 
 
     var status = 0
     if let httpResponse = response as? HTTPURLResponse {
-     status = httpResponse.statusCode
+      status = httpResponse.statusCode
     }
 
     if 200...299 ~= status {
-
       do {
         try JSONSerialization
 
@@ -101,7 +99,7 @@ So the logic would then report the appropriate error
         self.networkErrorDelegate?.errorOccured(.parsingError(error.localizedDescription))
       }
     } else {
-     self.networkErrorDelegate?.errorOccured(.invalidStatusCode(status))	
+      self.networkErrorDelegate?.errorOccured(.invalidStatusCode(status))	
     }
 
 
