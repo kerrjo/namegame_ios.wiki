@@ -7,5 +7,11 @@ Code Review Giphy
 [Gif](https://github.com/kerrjo/namegame_ios/wiki/Review-Gif.swift)
 
 
+Overall, the app is partitioned and files are separated well.
+
+Throughout, I would suggest using more triple slash comments on declarations. These go a long way for developers accessing those items.
+
+
+
 
 
