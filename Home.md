@@ -1,5 +1,6 @@
 Code Review Giphy
 
+[Arbitrary Link Text](Wiki Page Name)
 # WebService.swift
 
 Is good that there is repeated use of a single sessionManager
@@ -141,7 +142,6 @@ To This
 `let dataTask = self.sessionManager.dataTask(with: request) { (data, response, error) -> Void in`
 
 `}`
-
 
 
 
