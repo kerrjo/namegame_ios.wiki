@@ -1,4 +1,4 @@
-# WebService.swift
+## WebService.swift
 
 It is good that there is repeated use of a single sessionManager
 
@@ -6,7 +6,7 @@ Also, the delegate declaration looks good:
 
 `weak var networkErrorDelegate: NetworkErrorDelegate?`
 
-## Suggestions
+### Suggestions
 Here are some suggestions for modification
 
 ***
