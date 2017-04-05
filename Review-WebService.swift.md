@@ -107,8 +107,16 @@ The current do statement at line 60 contains a lot of logic just to catch the si
 
 The proposed changes will guard early for pertinent data and error, check the status and then do try
 
+Also for testing purposes, move the completionHandler logic into its own method.  This way, an automated testCase can offer mockObjects for data, response and error and test the results
 
-Remove `() -> Void in`
+    func fetchTrendingGifs(_ amount: Int, offset: Int, completion: @escaping ([AnyObject]) -> Void) {
+        let dataTask = self.sessionManager.dataTask(with: request, completionHandler: { (data, response, error) -> Void in
+
+      processResponse(data, response, error, completion)
+
+
+
+Line 62, 76 Remove `() -> Void in`
 
 Change This
     
@@ -138,4 +146,3 @@ To This
     let dataTask = self.sessionManager.dataTask(with: request) { (data, response, error) -> Void in
 
     }
-
