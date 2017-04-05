@@ -63,4 +63,7 @@ Perhaps
 
     gifToReturn.id = (gif["id”]??””) as? String
 
+***
 
+Line 84
+Use guard instead of let and return errorGifSizeDetails in else of the guard and return GifSizeDetail if the guard succeeds
