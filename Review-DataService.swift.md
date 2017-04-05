@@ -1,5 +1,6 @@
 # DataService.swift
 
+***
 
 Line 48 - 58 has multiple guard statements and all return the same thing on else
 
@@ -14,6 +15,8 @@ Combine into one guard statement
     }
         
 
+***
+
 Line 60
 Use isEmpty
     if downsizedUrlString != "" {
@@ -22,7 +25,9 @@ Use isEmpty
     if !downsizedUrlString.isEmpty {
       downsizedUrl = URL(string: downsizedUrlString)!
          
-      
+ 
+***
+     
 Line 42
 Force unwrap will crash when nil
 
@@ -31,6 +36,8 @@ Force unwrap will crash when nil
 Use
     completion?(gifArray)
 
+
+***
 
 Line 21,22
 
@@ -44,6 +51,8 @@ Use `try?` It will set gifData to nil on error
 
 Passing nil for the Data! FLAnimatedImage may return a valid FLAnimatedImage
 
+
+***
 
 Line 74
 
