@@ -1,4 +1,4 @@
-# Gif.swift
+## Gif.swift
 
 The use of implicitly unwrapped optionals should be reconsidered
 
