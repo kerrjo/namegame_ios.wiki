@@ -6,7 +6,10 @@ Also, the delegate declaration looks good:
 
 `weak var networkErrorDelegate: NetworkErrorDelegate?`
 
-Otherwise, here are some suggestions for modification
+## Suggestions
+Here are some suggestions for modification
+
+***
 
 Declares internal class UrlComponents in WebService
 Use iOS URLComponents and URLQueryItems. Using URLQueryItems already does urlEncoding of items
@@ -27,13 +30,11 @@ I.e.
 
 Note: this will create a url with proper notation ? & and =  and will be urlencoded
 
+***
 
 In the method fetchTrendingGifs()
 
-Does check for Error != nil and calls delegate with error
-
-But, does not return error when data is nil, and does not check status code
-
+It does check for Error != nil and calls delegate with error, but does not return error when data is nil, and does not check status code
 
 One suggestion is to guard the logic
 
@@ -52,15 +53,16 @@ One suggestion is to guard the logic
 
       }
 
-Also, the protocol NetworkErrorDelegate has two possible error methods
+***
+
+Also, concerning error handling, the protocol NetworkErrorDelegate has two possible error methods
 
     protocol NetworkErrorDelegate: class {
       func errorOccured(_ description: String)
       func errorSerializingResponse()
     }
 
-
-Create an enum with all of the possible errors and the relevant info for those errors
+Perhaps, having one method that returns error information would be be better. Create an enum with all of the possible errors and the relevant info for those errors
 
     enum NetworkError {
       case errorInResponse(NSError)
@@ -107,14 +109,15 @@ The current do statement at line 60 contains a lot of logic just to catch the si
 
 The proposed changes will guard early for pertinent data and error, check the status and then do try
 
+***
+
 Also for testing purposes, move the completionHandler logic into its own method.  This way, an automated testCase can offer mockObjects for data, response and error and test the results
 
     func fetchTrendingGifs(_ amount: Int, offset: Int, completion: @escaping ([AnyObject]) -> Void) {
         let dataTask = self.sessionManager.dataTask(with: request, completionHandler: { (data, response, error) -> Void in
+            processResponse(data, response, error, completion)
 
-      processResponse(data, response, error, completion)
-
-
+***
 
 Line 62, 76 Remove `() -> Void in`
 
@@ -131,6 +134,8 @@ To This
       self.networkErrorDelegate?.errorSerializingResponse()
     }
 
+
+***
 
 Line:59
 Use trailing closure
